@@ -46,5 +46,20 @@ app.delete('/delete/:id',function(req,res){
 
 })
 
+app.get('/books/:id',function(req,res){
+    const bookID=parseInt(req.params.id);
+    const book=books.find(function(b){
+        return b.id === bookID;
+    })
+    if(book){
+        res.json(book)
+    }
+    else{
+        res.json({
+            msg:"book nto found"
+        });
+    }
+});
+
 
 app.listen(3000);
