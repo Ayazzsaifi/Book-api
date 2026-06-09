@@ -28,24 +28,42 @@ app.post('/books',function(req,res){
     const newBook=req.body;
     newBook.id=Math.floor(Math.random()*1000)
     books.push(newBook);
-    res.json({
+    res.status(201).json({
         msg:"Done"
     });
 });
 
+app.get('/books/:id',function(req,res){
+    const bookID=Number(req.params.id);
+    const book= boook.find(function(b){
+        return b.id===bookID;
+    })
+    if(book){
+        res.status(200).json(book);
+    }
+    else{
+        res.status(404).json({
+            msg:"book nto found"
+        })
+    }
+
+});
+
 app.delete('/delete/:id',function(req,res){
     const bookID=Number(req.params.id);
-    const updatedBook=books.filter(function(singlebook){
-        return singlebook.id !== bookID
+    const updatedBook=books.find(function(b){
+        return b.id === bookID
     })
-
-    books=updatedBook;
-
-    res.json({
-        msg:"DONE"
+    if (!book) {
+        return res.status(404).json({ msg: "Book not found" });
+    }
+    
+    const updatedBook = books.filter(function(singlebook) {
+        return singlebook.id !== bookID;
     });
-
-})
+    books = updatedBook;
+    res.status(200).json({ msg: "DONE" });
+});
 
 
 app.listen(3000);
