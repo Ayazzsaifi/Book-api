@@ -58,7 +58,7 @@ app.delete('/delete/:id',function(req,res){
         return res.status(404).json({ msg: "Book not found" });
     }
     
-    const updatedBook = books.filter(function(singlebook) {
+    const Book = books.filter(function(singlebook) {
         return singlebook.id !== bookID;
     });
     books = updatedBook;
